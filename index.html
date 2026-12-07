@@ -792,7 +792,7 @@ body{letter-spacing:.1px;}
 <div class="overlay" id="event-modal"><div class="modal" style="max-width:460px">
   <div class="modal-head"><h2 id="event-modal-title">Nova sessão</h2><button class="modal-close" onclick="closeNewEventModal()" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
   <div class="modal-body single">
-    <div class="fg"><span class="flabel">Tipo</span><select class="fsel" id="ev-type" onchange="evTitleSearch()"><option value="sessao">Sessão de fotos</option><option value="aniversario">Aniversário</option><option value="mesversario">Mesversário</option><option value="reuniao">Reunião</option><option value="outro">Outro</option></select></div>
+    <div class="fg"><span class="flabel">Tipo</span><select class="fsel" id="ev-type" onchange="evTitleSearch()"><option value="aniversario">Aniversário</option><option value="mesversario">Mesversário</option><option value="natal">Sessão de Natal</option><option value="outro">Outro</option></select></div>
     <div class="fg full ev-title-wrap">
       <span class="flabel">Cliente / Título *</span>
       <input class="finput" id="ev-title" autocomplete="off" placeholder="Escreve para procurar um cliente..." oninput="evTitleSearch()" onfocus="evTitleSearch()" onblur="evTitleBlur()">
@@ -3091,13 +3091,23 @@ function openNewEventModal(prefillDate){
   editingEventId=null;
   evCancelNew();
   ['ev-title','ev-date','ev-time','ev-local','ev-notes','ev-client-id','ev-contact','ev-facebook'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('ev-type').value='sessao';
+  evSetType('aniversario');
   document.getElementById('ev-contact-type').value='Telefone';updateEvContactPlaceholder();
   if(prefillDate)document.getElementById('ev-date').value=prefillDate;
   evRegHint();
   document.getElementById('event-modal-title').textContent='Nova sessão';
   document.getElementById('ev-delete-btn').style.display='none';document.getElementById('ev-desist-btn').style.display='none';document.getElementById('ev-postpone-wrap').style.display='none';document.getElementById('ev-postpone-btn').style.display='none';
   document.getElementById('event-modal').classList.add('open');
+}
+function evSetType(v){
+  const s=document.getElementById('ev-type');
+  s.querySelectorAll('option[data-legacy]').forEach(o=>o.remove());
+  if(![...s.options].some(o=>o.value===v)){
+    const o=document.createElement('option');o.value=v;o.setAttribute('data-legacy','1');
+    o.textContent=(v==='reuniao'?'Reunião':v==='sessao'?'Sessão de fotos':v)+' (antigo)';
+    s.appendChild(o);
+  }
+  s.value=v;
 }
 function updateEvContactPlaceholder(){const t=document.getElementById('ev-contact-type').value;const inp=document.getElementById('ev-contact');const ph={Telefone:'+238 991 234 567',WhatsApp:'+238 991 234 567',Facebook:'facebook.com/nome ou link do perfil',Instagram:'@utilizador ou link do perfil'};inp.placeholder=ph[t]||'+238 991 234 567';}
 function editEvent(id){
@@ -3111,7 +3121,7 @@ function editEvent(id){
   document.getElementById('ev-client-id').value=e.babyId?('b'+e.babyId):(e.clientId||'');
   document.getElementById('ev-contact').value=e.contact||'';document.getElementById('ev-facebook').value=e.facebook||'';
 document.getElementById('ev-contact-type').value=e.contactType||'Telefone';updateEvContactPlaceholder();
-  document.getElementById('ev-type').value=e.type||'sessao';evCancelNew();
+  evSetType(e.type||'sessao');evCancelNew();
   document.getElementById('event-modal-title').textContent='Editar sessão';
   document.getElementById('ev-delete-btn').style.display='';document.getElementById('ev-desist-btn').style.display='';document.getElementById('ev-postpone-wrap').style.display='';document.getElementById('ev-postpone-btn').style.display='';document.getElementById('ev-postpone-date').value='';
   document.getElementById('event-modal').classList.add('open');
