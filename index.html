@@ -2408,37 +2408,50 @@ function openIG(url){if(!url){toast('Sem link de Instagram','!');return;}window.
 
 /* FOTOS: MENSAGEM PERSONALIZADA */
 let photoMsgCtx=null;
-function photoMsgText(lang,name){
-  const baby=parseBabySession(name);
-  let first=(baby?baby.mae:(name||'')).trim().split(' ')[0];
+function photoMsgText(lang,name,baby){
+  let first=((baby?baby.mae:name)||'').trim().split(' ')[0];
   if(first)first=first.charAt(0).toUpperCase()+first.slice(1);
-  const g=saudacaoHorario().toLowerCase();
-  if(lang==='pt')return 'Olá, '+g+' '+first+'!\nConforme combinado, estou a enviar as fotos da sua sessão.\nQualquer dúvida ou ajuste, estou à disposição.';
-  return 'Olá, '+g+' '+first+'!\nConforme combinado, N sta envia bu fotus di bu sessão.\nQualquer dúvida ou ajuste, N sta à disposição.';
+  const hi='Olá, '+saudacaoHorario().toLowerCase()+(first?' '+first:'')+'!';
+  const pt=lang==='pt';
+  let mid;
+  if(baby){let b=(baby.bebe||'').trim();if(b)b=b.charAt(0).toUpperCase()+b.slice(1);mid=pt?'Conforme combinado, estou a enviar as fotos do seu bebé'+(b?' '+b:'')+'.':'Conforme combinado, N sta envia bu fotus di bu fidju'+(b?' '+b:'')+'.';}
+  else mid=pt?'Conforme combinado, estou a enviar as fotos da sua sessão.':'Conforme combinado, N sta envia bu fotus di bu sessão.';
+  const end=pt?'Qualquer dúvida ou ajuste, estou à disposição.':'Qualquer dúvida ou ajuste, N sta à disposição.';
+  return hi+'\n'+mid+'\n'+end;
 }
 function photoMsgLang(l){
   if(!photoMsgCtx)return;
   photoMsgCtx.lang=l;
   try{localStorage.setItem('pmLang',l);}catch(e){}
-  document.getElementById('pm-text').value=photoMsgText(l,photoMsgCtx.name);
+  document.getElementById('pm-text').value=photoMsgText(l,photoMsgCtx.name,photoMsgCtx.baby);
   document.getElementById('pm-tab-cr').className='btn btn-xs '+(l==='cr'?'btn-primary':'btn-ghost');
   document.getElementById('pm-tab-pt').className='btn btn-xs '+(l==='pt'?'btn-primary':'btn-ghost');
 }
-function openPhotoMsgFor(name,phone,fb){
+function openPhotoMsgFor(name,phone,fb,baby){
   const hp=!!(phone&&String(phone).trim()),hf=!!(fb&&String(fb).trim());
-  photoMsgCtx={name:name||'',phone:phone||'',fb:fb||'',lang:'cr'};
+  photoMsgCtx={name:name||'',phone:phone||'',fb:fb||'',lang:'cr',baby:baby||null};
   let l='cr';try{if(localStorage.getItem('pmLang')==='pt')l='pt';}catch(e){}
-  document.getElementById('pm-title').textContent='Fotos para '+(((name||'').trim().split(' ')[0])||'cliente');
+  const who=((baby?baby.mae:name)||'').trim().split(' ')[0]||(baby&&baby.bebe)||'cliente';
+  document.getElementById('pm-title').textContent='Fotos para '+who;
   document.getElementById('pm-fb').style.display=hf?'':'none';
   document.getElementById('pm-wa').style.display=hp?'':'none';
   photoMsgLang(l);
   document.getElementById('photomsg-modal').classList.add('open');
 }
 function openPhotoMsg(id){const c=clients.find(x=>x.id===id);if(!c)return;openPhotoMsgFor(c.name,c.phone,c.facebook);}
+function openBabyPhotoMsg(id){const b=babies.find(x=>x.id===id);if(!b)return;openPhotoMsgFor(b.mae||b.parent||b.name,b.phone,b.facebook,{mae:b.mae||b.parent||'',bebe:b.name||''});}
 function openPhotoMsgEv(type,id){
   let ev=null;
   Object.keys(evByDateCache).some(k=>{const f=(evByDateCache[k]||[]).find(x=>x.type===type&&x.id===id);if(f){ev=f;return true;}return false;});
-  if(ev)openPhotoMsgFor(ev.cname||ev.title||'',ev.phone||'',ev.fb||'');
+  if(!ev)return;
+  let baby=null;
+  if(ev.type==='ev'){
+    const raw=(agenda.events||[]).find(x=>x.id===ev.id);
+    const b=raw&&raw.babyId?babies.find(x=>x.id===raw.babyId):null;
+    if(b)baby={mae:b.mae||b.parent||'',bebe:b.name||''};
+    else if(ev.kind==='mesversario'){const p=parseBabySession(ev.cname||'');baby=p?{mae:p.mae,bebe:p.bebe}:{mae:'',bebe:''};}
+  }
+  openPhotoMsgFor(ev.cname||ev.title||'',ev.phone||'',ev.fb||'',baby);
 }
 function closePhotoMsg(){const m=document.getElementById('photomsg-modal');if(m)m.classList.remove('open');photoMsgCtx=null;}
 function photoMsgSend(ch){
@@ -2750,6 +2763,7 @@ function renderBebes(){
         <span class="hint" style="margin-right:auto">Contacto: ${b.parent||'—'} · ${b.phone||'sem WhatsApp'}</span>
         ${b.phone?`<button class="btn btn-wa btn-xs" onclick="waMsg('${b.phone}','${(b.mae?(b.mae+' ('+b.name+')'):b.name).replace(/'/g,"")}')"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></button>`:''}
         ${b.facebook&&b.facebook.trim()?`<button class="btn btn-fb btn-xs" onclick="openFB('${b.facebook}')"><i class="ti ti-brand-facebook" aria-hidden="true"></i></button>`:''}
+        <button class="btn btn-ghost btn-xs" onclick="openBabyPhotoMsg(${b.id})" title="Mensagem para enviar as fotos"><i class="ti ti-send" aria-hidden="true"></i>Fotos</button>
         <button class="btn btn-ghost btn-xs" onclick="editBaby(${b.id})"><i class="ti ti-pencil" aria-hidden="true"></i>Editar</button>
         ${(done>=12||b.archived)?`<button class="btn btn-ghost btn-xs" onclick="toggleBabyArchived(${b.id})" title="${b.archived?'Desarquivar':'Arquivar (completou 12 meses)'}"><i class="ti ti-archive" aria-hidden="true"></i></button>`:''}
         ${b.archived?(b.convertedClientId?`<button class="btn btn-ghost btn-xs" disabled title="Já convertido em Aniversariante"><i class="ti ti-user-check" aria-hidden="true"></i></button>`:`<button class="btn btn-primary btn-xs" onclick="convertBabyToAniversariante(${b.id})" title="Converter em registo de Aniversariante (cliente)"><i class="ti ti-gift" aria-hidden="true"></i>Aniversariante</button>`):''}
