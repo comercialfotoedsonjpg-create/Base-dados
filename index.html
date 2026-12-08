@@ -837,6 +837,17 @@ body{letter-spacing:.1px;}
   </div>
 </div></div>
 
+<!-- FOTOS: MENSAGEM PERSONALIZADA -->
+<div class="overlay" id="photomsg-modal"><div class="modal" style="max-width:460px">
+  <div class="modal-head"><h2 id="pm-title">Mensagem das fotos</h2><button class="modal-close" onclick="closePhotoMsg()" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+  <div class="modal-body single" style="display:flex;flex-direction:column;gap:12px;padding:8px 20px 20px">
+    <div style="display:flex;gap:8px"><button type="button" class="btn btn-xs btn-primary" id="pm-tab-cr" onclick="photoMsgLang('cr')">Crioulo</button><button type="button" class="btn btn-xs btn-ghost" id="pm-tab-pt" onclick="photoMsgLang('pt')">Português</button></div>
+    <textarea class="ftextarea" id="pm-text" rows="6"></textarea>
+    <div class="hint" style="margin-top:-6px">Podes editar o texto. No Facebook, a mensagem fica copiada: cola no Messenger.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-fb" id="pm-fb" style="flex:1;justify-content:center" onclick="photoMsgSend('fb')"><i class="ti ti-brand-facebook" aria-hidden="true"></i> Facebook / Messenger</button><button type="button" class="btn btn-wa" id="pm-wa" style="flex:1;justify-content:center" onclick="photoMsgSend('wa')"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> WhatsApp</button></div>
+    <button type="button" class="btn btn-ghost" style="width:100%;justify-content:center" onclick="photoMsgSend('copy')"><i class="ti ti-copy" aria-hidden="true"></i> Só copiar</button>
+  </div>
+</div></div>
 <!-- SYNC MODAL -->
 <div class="overlay" id="sync-modal"><div class="modal">
   <div class="modal-head"><h2>Sincronizar via Email</h2><button class="modal-close" onclick="closeSyncModal()" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
@@ -2272,6 +2283,7 @@ function render(){
           ${hp?`<button class="btn btn-wa btn-xs" onclick="waMsg('${c.phone}','${c.name.replace(/'/g,"")}')"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i>WA</button>`:''}
           ${hfb?`<button class="btn btn-fb btn-xs" onclick="openFB('${c.facebook}')"><i class="ti ti-brand-facebook" aria-hidden="true"></i>FB</button>`:''}
           ${hig?`<button class="btn btn-ig btn-xs" onclick="openIG('${c.instagram}')"><i class="ti ti-brand-instagram" aria-hidden="true"></i>IG</button>`:''}
+          <button class="btn btn-ghost btn-xs" onclick="openPhotoMsg(${c.id})" title="Mensagem para enviar as fotos"><i class="ti ti-send" aria-hidden="true"></i>Fotos</button>
           <button class="btn btn-ghost btn-xs" onclick="togglePremium(${c.id})" title="${c.premium?'Remover Premium':'Marcar como Premium'}" style="${c.premium?'color:var(--gold);border-color:rgba(231,195,100,.4)':''}"><i class="ti ti-star${c.premium?'-filled':''}" aria-hidden="true"></i></button><button class="btn btn-ghost btn-xs" onclick="toggleEdit(${c.id})">${isOpen?'Fechar':'Editar'}</button>
           <button class="btn btn-danger btn-xs" onclick="delClient(${c.id})"><i class="ti ti-trash" aria-hidden="true"></i></button>
         </div>
@@ -2394,6 +2406,45 @@ function channelModalPick(ch){if(!channelModalCtx)return;const c=channelModalCtx
 function runChannelAction(action,ch,phone,name,fb,dateISO,time,local){if(ch==='fb'){const msg=buildSessionMsg(action,name,dateISO,time,local);openFB(fb,msg);return;}if(action==='msg')waMsg(phone,name);else if(action==='confirm')waConfirmSession(phone,name,dateISO,time,local);else if(action==='remind')waReminderSession(phone,name,dateISO,time,local);}
 function openIG(url){if(!url){toast('Sem link de Instagram','!');return;}window.open(url,'_blank');}
 
+/* FOTOS: MENSAGEM PERSONALIZADA */
+let photoMsgCtx=null;
+function photoMsgText(lang,name){
+  const baby=parseBabySession(name);
+  let first=(baby?baby.mae:(name||'')).trim().split(' ')[0];
+  if(first)first=first.charAt(0).toUpperCase()+first.slice(1);
+  const g=saudacaoHorario().toLowerCase();
+  if(lang==='pt')return 'Olá, '+g+' '+first+'!\nConforme combinado, estou a enviar as fotos da sua sessão.\nQualquer dúvida ou ajuste, estou à disposição.';
+  return 'Olá, '+g+' '+first+'!\nConforme combinado, N sta envia bu fotus di bu sessão.\nQualquer dúvida ou ajuste, N sta à disposição.';
+}
+function photoMsgLang(l){
+  if(!photoMsgCtx)return;
+  photoMsgCtx.lang=l;
+  try{localStorage.setItem('pmLang',l);}catch(e){}
+  document.getElementById('pm-text').value=photoMsgText(l,photoMsgCtx.name);
+  document.getElementById('pm-tab-cr').className='btn btn-xs '+(l==='cr'?'btn-primary':'btn-ghost');
+  document.getElementById('pm-tab-pt').className='btn btn-xs '+(l==='pt'?'btn-primary':'btn-ghost');
+}
+function openPhotoMsg(id){
+  const c=clients.find(x=>x.id===id);if(!c)return;
+  const hp=!!(c.phone&&String(c.phone).trim()),hf=!!(c.facebook&&String(c.facebook).trim());
+  photoMsgCtx={name:c.name||'',phone:c.phone||'',fb:c.facebook||'',lang:'cr'};
+  let l='cr';try{if(localStorage.getItem('pmLang')==='pt')l='pt';}catch(e){}
+  document.getElementById('pm-title').textContent='Fotos para '+(((c.name||'').trim().split(' ')[0])||'cliente');
+  document.getElementById('pm-fb').style.display=hf?'':'none';
+  document.getElementById('pm-wa').style.display=hp?'':'none';
+  photoMsgLang(l);
+  document.getElementById('photomsg-modal').classList.add('open');
+}
+function closePhotoMsg(){const m=document.getElementById('photomsg-modal');if(m)m.classList.remove('open');photoMsgCtx=null;}
+function photoMsgSend(ch){
+  if(!photoMsgCtx)return;
+  const c=photoMsgCtx,box=document.getElementById('pm-text'),msg=box.value;
+  if(ch==='fb')openFB(c.fb,msg);
+  else if(ch==='wa'){const n=waN(c.phone);if(!n){toast('Sem número WhatsApp','!');return;}window.open('https://wa.me/'+n+'?text='+encodeURIComponent(msg),'_blank');}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(()=>toast('Mensagem copiada','✓')).catch(()=>toast('Não consegui copiar — seleciona o texto e copia','!'));}
+  else{box.select();try{document.execCommand('copy');toast('Mensagem copiada','✓');}catch(e){toast('Seleciona o texto e copia','!');}}
+  closePhotoMsg();
+}
 /* NEW CLIENT MODAL */
 let modalTab='info';
 function switchModalTab(tab,el){modalTab=tab;document.querySelectorAll('.modal-tab').forEach(e=>e.classList.remove('on'));el.classList.add('on');document.getElementById('modal-tab-info').style.display=tab==='info'?'grid':'none';document.getElementById('modal-tab-extras').style.display=tab==='extras'?'block':'none';}
