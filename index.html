@@ -2424,16 +2424,21 @@ function photoMsgLang(l){
   document.getElementById('pm-tab-cr').className='btn btn-xs '+(l==='cr'?'btn-primary':'btn-ghost');
   document.getElementById('pm-tab-pt').className='btn btn-xs '+(l==='pt'?'btn-primary':'btn-ghost');
 }
-function openPhotoMsg(id){
-  const c=clients.find(x=>x.id===id);if(!c)return;
-  const hp=!!(c.phone&&String(c.phone).trim()),hf=!!(c.facebook&&String(c.facebook).trim());
-  photoMsgCtx={name:c.name||'',phone:c.phone||'',fb:c.facebook||'',lang:'cr'};
+function openPhotoMsgFor(name,phone,fb){
+  const hp=!!(phone&&String(phone).trim()),hf=!!(fb&&String(fb).trim());
+  photoMsgCtx={name:name||'',phone:phone||'',fb:fb||'',lang:'cr'};
   let l='cr';try{if(localStorage.getItem('pmLang')==='pt')l='pt';}catch(e){}
-  document.getElementById('pm-title').textContent='Fotos para '+(((c.name||'').trim().split(' ')[0])||'cliente');
+  document.getElementById('pm-title').textContent='Fotos para '+(((name||'').trim().split(' ')[0])||'cliente');
   document.getElementById('pm-fb').style.display=hf?'':'none';
   document.getElementById('pm-wa').style.display=hp?'':'none';
   photoMsgLang(l);
   document.getElementById('photomsg-modal').classList.add('open');
+}
+function openPhotoMsg(id){const c=clients.find(x=>x.id===id);if(!c)return;openPhotoMsgFor(c.name,c.phone,c.facebook);}
+function openPhotoMsgEv(type,id){
+  let ev=null;
+  Object.keys(evByDateCache).some(k=>{const f=(evByDateCache[k]||[]).find(x=>x.type===type&&x.id===id);if(f){ev=f;return true;}return false;});
+  if(ev)openPhotoMsgFor(ev.cname||ev.title||'',ev.phone||'',ev.fb||'');
 }
 function closePhotoMsg(){const m=document.getElementById('photomsg-modal');if(m)m.classList.remove('open');photoMsgCtx=null;}
 function photoMsgSend(ch){
@@ -3074,6 +3079,7 @@ function openDayModal(iso){
       const openFn=ev.type==='sess'?`openClientFromCal(${ev.id})`:ev.type==='natal'?`openNatalFromCal(${ev.id})`:`editEvent(${ev.id})`;
       const statusTag=ev.status==='cancelou'?'<span class="ev-status-tag cancelou">Cancelada</span>':ev.status==='adiou'?'<span class="ev-status-tag adiou">Adiada</span>':ev.status==='desistiu'?'<span class="ev-status-tag desistiu">Desistiu</span>':'';
       const inactiveCls=ev.status?' ev-inactive':'';
+      const photoBtn=canContact?`<i class="ti ti-send cal-chip-wa" onclick="event.stopPropagation();openPhotoMsgEv('${ev.type}',${ev.id})" title="Mensagem para enviar as fotos"></i>`:'';
       const canManage=ev.type!=='sess'&&ev.type!=='natal';
       const cancelBtn=canManage&&ev.status!=='cancelou'?`<i class="ti ti-x cal-chip-cancel" onclick="event.stopPropagation();setEventStatus(${ev.id},'cancelou')" title="Marcar como cancelada"></i>`:'';
       const postponeBtn=canManage&&ev.status!=='adiou'?`<span class="cal-chip-postpone" onclick="event.stopPropagation();setEventStatus(${ev.id},'adiou')" title="Marcar como adiada">⏸</span>`:'';
@@ -3083,7 +3089,7 @@ function openDayModal(iso){
         <span class="day-ev-title">${escH(ev.title)}</span>
         <span class="cal-chip${ev.type==='sess'?' sess':''}${kindCls}">${kindLabel}</span>
         ${statusTag}${noPhotoTag}
-        ${confirmBtn}${reminderBtn}${waBtn}${fbBtn}${cancelBtn}${postponeBtn}${desistBtn}${reactivateBtn}
+        ${confirmBtn}${reminderBtn}${waBtn}${fbBtn}${photoBtn}${cancelBtn}${postponeBtn}${desistBtn}${reactivateBtn}
       </div>`;
     }).join('');
   }
@@ -3131,7 +3137,7 @@ function renderAgenda(){
       <div class="cal-daynum">${dnum}</div>
       ${shown.map(ev=>{const hasPhone=!!(ev.phone&&ev.phone.trim());const hasFb=!!(ev.fb&&ev.fb.trim());const canContact=hasPhone||hasFb;
       const waBtn=canContact?`<i class="ti ti-brand-whatsapp cal-chip-wa" onclick="event.stopPropagation();chooseChannel('msg','${ev.phone||''}','${(ev.cname||'').replace(/'/g,'')}','${(ev.fb||'').replace(/'/g,'')}','','','')" title="Contactar ${escH(ev.cname||'')}"></i>`:'';
-      const fbBtn=hasFb?`<i class="ti ti-brand-facebook cal-chip-wa" onclick="event.stopPropagation();openFB('${(ev.fb||'').replace(/'/g,'')}')" title="Abrir Facebook de ${escH(ev.cname||'')}"></i>`:'';const noPhotoTagC=ev.noPhotos?'<span class="ev-status-tag cancelou" style="background:#f04444" title="Não autoriza publicar fotos deste bebé">🚫</span>':'';const confirmBtn=canContact?`<i class="ti ti-calendar-check cal-chip-wa" onclick="event.stopPropagation();chooseChannel('confirm','${ev.phone||''}','${(ev.cname||'').replace(/'/g,'')}','${(ev.fb||'').replace(/'/g,'')}','${ev.date||''}','${(ev.time||'').replace(/'/g,'')}','${(ev.local||'').replace(/'/g,'')}')" title="Confirmar sessão"></i>`:'';const reminderBtn=canContact?`<i class="ti ti-bell cal-chip-wa" onclick="event.stopPropagation();chooseChannel('remind','${ev.phone||''}','${(ev.cname||'').replace(/'/g,'')}','${(ev.fb||'').replace(/'/g,'')}','${ev.date||''}','${(ev.time||'').replace(/'/g,'')}','${(ev.local||'').replace(/'/g,'')}')" title="Enviar lembrete"></i>`:'';;const kindCls=ev.kind==='aniversario'?' aniv':ev.kind==='mesversario'?' mesv':ev.kind==='reuniao'?' reun':ev.kind==='outro'?' outro':ev.kind==='natal'?' natal':'';const statusTagC=ev.status==='cancelou'?'<span class="ev-status-tag cancelou">Canc.</span>':ev.status==='adiou'?'<span class="ev-status-tag adiou">Adiada</span>':ev.status==='desistiu'?'<span class="ev-status-tag desistiu">Desistiu</span>':'';const inactiveClsC=ev.status?' ev-inactive':'';return `<div class="cal-chip${ev.type==='sess'?' sess':''}${kindCls}${inactiveClsC}" onclick="event.stopPropagation();${ev.type==='sess'?`openClientFromCal(${ev.id})`:ev.type==='natal'?`openNatalFromCal(${ev.id})`:`editEvent(${ev.id})`}"><span class="cal-chip-txt">${ev.time?escH(ev.time)+' ':''}${escH(ev.title)}</span>${statusTagC}${noPhotoTagC}${confirmBtn}${reminderBtn}${waBtn}${fbBtn}</div>`;}).join('')}
+      const fbBtn=hasFb?`<i class="ti ti-brand-facebook cal-chip-wa" onclick="event.stopPropagation();openFB('${(ev.fb||'').replace(/'/g,'')}')" title="Abrir Facebook de ${escH(ev.cname||'')}"></i>`:'';const noPhotoTagC=ev.noPhotos?'<span class="ev-status-tag cancelou" style="background:#f04444" title="Não autoriza publicar fotos deste bebé">🚫</span>':'';const confirmBtn=canContact?`<i class="ti ti-calendar-check cal-chip-wa" onclick="event.stopPropagation();chooseChannel('confirm','${ev.phone||''}','${(ev.cname||'').replace(/'/g,'')}','${(ev.fb||'').replace(/'/g,'')}','${ev.date||''}','${(ev.time||'').replace(/'/g,'')}','${(ev.local||'').replace(/'/g,'')}')" title="Confirmar sessão"></i>`:'';const reminderBtn=canContact?`<i class="ti ti-bell cal-chip-wa" onclick="event.stopPropagation();chooseChannel('remind','${ev.phone||''}','${(ev.cname||'').replace(/'/g,'')}','${(ev.fb||'').replace(/'/g,'')}','${ev.date||''}','${(ev.time||'').replace(/'/g,'')}','${(ev.local||'').replace(/'/g,'')}')" title="Enviar lembrete"></i>`:'';;const kindCls=ev.kind==='aniversario'?' aniv':ev.kind==='mesversario'?' mesv':ev.kind==='reuniao'?' reun':ev.kind==='outro'?' outro':ev.kind==='natal'?' natal':'';const photoBtnC=canContact?`<i class="ti ti-send cal-chip-wa" onclick="event.stopPropagation();openPhotoMsgEv('${ev.type}',${ev.id})" title="Mensagem para enviar as fotos"></i>`:'';const statusTagC=ev.status==='cancelou'?'<span class="ev-status-tag cancelou">Canc.</span>':ev.status==='adiou'?'<span class="ev-status-tag adiou">Adiada</span>':ev.status==='desistiu'?'<span class="ev-status-tag desistiu">Desistiu</span>':'';const inactiveClsC=ev.status?' ev-inactive':'';return `<div class="cal-chip${ev.type==='sess'?' sess':''}${kindCls}${inactiveClsC}" onclick="event.stopPropagation();${ev.type==='sess'?`openClientFromCal(${ev.id})`:ev.type==='natal'?`openNatalFromCal(${ev.id})`:`editEvent(${ev.id})`}"><span class="cal-chip-txt">${ev.time?escH(ev.time)+' ':''}${escH(ev.title)}</span>${statusTagC}${noPhotoTagC}${confirmBtn}${reminderBtn}${waBtn}${fbBtn}${photoBtnC}</div>`;}).join('')}
       ${more>0?`<div class="cal-more" onclick="event.stopPropagation();openDayModal('${iso}')">+${more} mais</div>`:''}
     </div>`;
   }
