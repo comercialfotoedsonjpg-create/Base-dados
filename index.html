@@ -350,6 +350,36 @@ body{letter-spacing:.1px;}
   .modal{max-width:94vw}
 }
 </style>
+<style id="agenda-tema">
+/* TEMA AGENDA - paleta rosa/azul/marinho (so aba Agenda) */
+#panel-agenda,#day-modal,#event-modal{--surface:#16293B;--surface2:#26425A;--border:rgba(134,168,207,.16);--border2:rgba(134,168,207,.30);--accent:#C38EB4;--accent2:#E1CBD7;--text:#EEF2F8;--text2:#86A8CF}
+#panel-agenda .cal-title{color:#E1CBD7}
+#panel-agenda .cal-grid{border:none;border-radius:20px;box-shadow:0 20px 55px rgba(4,10,20,.55),0 0 0 1px rgba(134,168,207,.18)}
+#panel-agenda .cal-weekday{background:rgba(38,66,90,.55);color:#86A8CF;font-weight:600;letter-spacing:.6px}
+#panel-agenda .cal-weekday:nth-child(7n+1){background:rgba(195,142,180,.18);color:#E1CBD7}
+#panel-agenda .cal-day{background:rgba(38,66,90,.30);border-color:rgba(134,168,207,.12);transition:background .2s}
+#panel-agenda .cal-day:hover{background:rgba(134,168,207,.14)}
+#panel-agenda .cal-day:nth-child(7n+1){background:rgba(195,142,180,.07)}
+#panel-agenda .cal-day:nth-child(7n+1):hover{background:rgba(195,142,180,.16)}
+#panel-agenda .cal-day.outside{background:rgba(15,31,46,.55);opacity:.55}
+#panel-agenda .cal-day.today{background:linear-gradient(160deg,rgba(195,142,180,.26),rgba(134,168,207,.14));box-shadow:inset 0 0 0 1.5px rgba(195,142,180,.7)}
+#panel-agenda .cal-chip{border-radius:8px;background:rgba(134,168,207,.20);color:#C6D8EE;font-weight:500}
+#panel-agenda .cal-chip.aniv{background:rgba(195,142,180,.26);color:#F3DDEB}
+#panel-agenda .cal-chip.mesv{background:rgba(134,168,207,.26);color:#D3E2F4}
+#panel-agenda .cal-chip.sess{background:rgba(225,203,215,.18);color:#E1CBD7}
+#panel-agenda .cal-chip.natal{background:rgba(225,203,215,.30);color:#fff}
+#panel-agenda .cal-nav-btn,#panel-agenda .cal-today-btn{border-radius:999px;background:rgba(38,66,90,.6);border-color:rgba(134,168,207,.35);color:#E1CBD7}
+#panel-agenda .cal-nav-btn:hover,#panel-agenda .cal-today-btn:hover{background:#26425A;color:#fff}
+#panel-agenda .filter-btn{border-radius:999px;border-color:rgba(134,168,207,.35);color:#86A8CF;background:transparent}
+#panel-agenda .filter-btn:hover{background:rgba(134,168,207,.12);color:#E1CBD7}
+#panel-agenda .filter-btn.on{background:linear-gradient(135deg,rgba(195,142,180,.35),rgba(134,168,207,.30));color:#fff;border-color:rgba(195,142,180,.65)}
+#panel-agenda .toolbar{background:rgba(15,31,46,.82);backdrop-filter:blur(10px)}
+#panel-agenda .agenda-item{border-radius:14px;background:rgba(38,66,90,.35)}
+#panel-agenda .btn-primary,#day-modal .btn-primary,#event-modal .btn-primary{background:linear-gradient(135deg,#C38EB4,#86A8CF);color:#0F1F2E;border:none;font-weight:600}
+#day-modal .modal,#event-modal .modal{background:linear-gradient(180deg,#16293B,#0F1F2E);border:1px solid rgba(134,168,207,.28);border-radius:20px;box-shadow:0 30px 80px rgba(4,10,20,.7)}
+.main:has(#panel-agenda.on){background:radial-gradient(1100px 620px at 75% -8%,rgba(38,66,90,.95) 0%,transparent 62%),radial-gradient(900px 520px at 5% 105%,rgba(195,142,180,.16) 0%,transparent 60%),linear-gradient(180deg,#0F1F2E 0%,#12243A 60%,#17264A 100%)}
+.main:has(#panel-agenda.on) .topbar,.main:has(#panel-agenda.on) header{background:rgba(15,31,46,.78);border-color:rgba(134,168,207,.18)}
+</style>
 </head>
 <body>
 
