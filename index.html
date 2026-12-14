@@ -400,6 +400,18 @@ body{letter-spacing:.1px;}
 #panel-agenda .agenda-item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
 #day-modal,#event-modal{background:rgba(8,16,28,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #day-modal .modal,#event-modal .modal{background:rgba(30,50,74,.50);-webkit-backdrop-filter:blur(28px) saturate(150%);backdrop-filter:blur(28px) saturate(150%);border:1px solid rgba(255,255,255,.22);border-radius:28px;box-shadow:0 30px 80px rgba(4,10,24,.6),inset 0 1px 0 rgba(255,255,255,.28)}
+/* VIDRO LATERAL */
+body:has(#panel-agenda.on) .sidebar{background:radial-gradient(260px 300px at 0% 0%,rgba(195,142,180,.30) 0%,transparent 70%),radial-gradient(280px 340px at 100% 100%,rgba(134,168,207,.28) 0%,transparent 70%),linear-gradient(180deg,rgba(38,66,90,.55),rgba(15,31,46,.60));-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);border-right:1px solid rgba(255,255,255,.16);box-shadow:8px 0 40px rgba(4,10,24,.35),inset -1px 0 0 rgba(255,255,255,.08)}
+body:has(#panel-agenda.on) .sidebar .brand-title{color:#E1CBD7}
+body:has(#panel-agenda.on) .sidebar .nav-item{border-radius:14px;color:#C6D8EE}
+body:has(#panel-agenda.on) .sidebar .nav-item:hover{background:rgba(255,255,255,.09);color:#fff}
+body:has(#panel-agenda.on) .sidebar .nav-item.active{background:linear-gradient(135deg,rgba(195,142,180,.42),rgba(134,168,207,.36));color:#fff;border:1px solid rgba(255,255,255,.30);box-shadow:0 6px 22px rgba(195,142,180,.28),inset 0 1px 0 rgba(255,255,255,.28)}
+body:has(#panel-agenda.on) .sidebar .nav-section{color:#86A8CF}
+body:has(#panel-agenda.on) .sidebar .year-tab{border-radius:12px;color:#C6D8EE}
+body:has(#panel-agenda.on) .sidebar .year-tab:hover{background:rgba(255,255,255,.09)}
+body:has(#panel-agenda.on) .sidebar .year-tab.active{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#fff}
+body:has(#panel-agenda.on) .sidebar .add-year-btn,body:has(#panel-agenda.on) .sidebar .sync-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.20);border-radius:12px;color:#E1CBD7}
+body:has(#panel-agenda.on) .sidebar .sidebar-footer{border-top:1px solid rgba(255,255,255,.12)}
 </style>
 </head>
 <body>
