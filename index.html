@@ -413,6 +413,30 @@ body:has(#panel-agenda.on) .sidebar .year-tab.active{background:rgba(255,255,255
 body:has(#panel-agenda.on) .sidebar .add-year-btn,body:has(#panel-agenda.on) .sidebar .sync-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.20);border-radius:12px;color:#E1CBD7}
 body:has(#panel-agenda.on) .sidebar .sidebar-footer{border-top:1px solid rgba(255,255,255,.12)}
 </style>
+<style id="tema-geral">
+/* TEMA GERAL - vidro rosa/azul/marinho */
+:root{--bg:#0F1F2E;--surface:#16293B;--surface2:#1E3550;--surface3:#26425A;--border:rgba(134,168,207,.16);--border2:rgba(134,168,207,.30);--accent:#C38EB4;--accent2:#E1CBD7;--gold:#E1CBD7;--burgundy:#3A2A52;--text:#EEF2F8;--text2:#9DB8D8;--text3:#6F8CAE}
+body{background:radial-gradient(700px 480px at 82% 6%,rgba(195,142,180,.40) 0%,transparent 62%),radial-gradient(800px 560px at 6% 94%,rgba(134,168,207,.34) 0%,transparent 60%),radial-gradient(600px 420px at 55% 55%,rgba(38,66,90,.9) 0%,transparent 70%),linear-gradient(180deg,#0F1F2E 0%,#12243A 55%,#1A2650 100%);background-attachment:fixed}
+.sidebar{background:radial-gradient(260px 300px at 0% 0%,rgba(195,142,180,.30) 0%,transparent 70%),radial-gradient(280px 340px at 100% 100%,rgba(134,168,207,.28) 0%,transparent 70%),linear-gradient(180deg,rgba(38,66,90,.55),rgba(15,31,46,.60));-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);border-right:1px solid rgba(255,255,255,.16);box-shadow:8px 0 40px rgba(4,10,24,.35)}
+.sidebar .nav-item{border-radius:14px;color:#C6D8EE}
+.sidebar .nav-item:hover{background:rgba(255,255,255,.09);color:#fff}
+.sidebar .nav-item.active{background:linear-gradient(135deg,rgba(195,142,180,.42),rgba(134,168,207,.36));color:#fff;border:1px solid rgba(255,255,255,.30);box-shadow:0 6px 22px rgba(195,142,180,.28),inset 0 1px 0 rgba(255,255,255,.28)}
+.sidebar .year-tab{border-radius:12px;color:#C6D8EE}
+.sidebar .year-tab.active{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#fff}
+.sidebar .add-year-btn,.sidebar .sync-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.20);border-radius:12px;color:#E1CBD7}
+.topbar{background:rgba(15,31,46,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.12)}
+.toolbar{background:rgba(15,31,46,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.stat-card,.kpi-card,.chart-card,.edit-panel{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);border-radius:20px;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 14px 40px rgba(4,10,24,.30),inset 0 1px 0 rgba(255,255,255,.18)}
+.client-card,.baby-card,.history-row{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.finput,.fsel,.ftextarea,select.tsel,.search-wrap input{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#EEF2F8}
+.btn-primary{background:linear-gradient(135deg,#C38EB4,#86A8CF);color:#0F1F2E;border:none;font-weight:600}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.20);color:#E1CBD7}
+.filter-btn{border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.20);color:#E1CBD7}
+.filter-btn.on{background:linear-gradient(135deg,rgba(195,142,180,.55),rgba(134,168,207,.50));border-color:rgba(255,255,255,.45);color:#fff}
+.overlay{background:rgba(8,16,28,.50);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modal{background:rgba(30,50,74,.55);-webkit-backdrop-filter:blur(28px) saturate(150%);backdrop-filter:blur(28px) saturate(150%);border:1px solid rgba(255,255,255,.22);border-radius:28px;box-shadow:0 30px 80px rgba(4,10,24,.6),inset 0 1px 0 rgba(255,255,255,.28)}
+.modal-head,.modal-foot{background:transparent}
+</style>
 </head>
 <body>
 
