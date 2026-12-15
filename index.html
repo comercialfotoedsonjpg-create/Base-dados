@@ -3856,18 +3856,13 @@ return oc(m)};
 </script>
 <style id="fej-natal-css">
 html.fej-natal-on .fej-nat{display:block}
-.fej-nat{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:
-radial-gradient(900px 620px at 18% 8%,rgba(214,40,60,.60) 0%,rgba(0,0,0,0) 65%),
-radial-gradient(820px 600px at 88% 92%,rgba(160,12,34,.55) 0%,rgba(0,0,0,0) 62%),
-radial-gradient(500px 360px at 60% 40%,rgba(255,120,120,.14) 0%,rgba(0,0,0,0) 70%),
-linear-gradient(160deg,#4a0814 0%,#2a050c 55%,#14030a 100%)}
+.fej-nat{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(700px 420px at 94% 0%,rgba(195,70,90,.16) 0%,rgba(0,0,0,0) 65%)}
 .fej-nat canvas{position:absolute;inset:0;width:100%;height:100%}
-.fej-orn{position:absolute;top:-4px;transform-origin:50% 0;animation:fejSway 5s ease-in-out infinite alternate;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
-.fej-rib{position:absolute;top:0;transform-origin:50% 0;animation:fejSway 7s ease-in-out infinite alternate;opacity:.85}
-@keyframes fejSway{from{transform:rotate(-3.2deg)}to{transform:rotate(3.2deg)}}
-@media (prefers-reduced-motion:reduce){.fej-orn,.fej-rib{animation:none}}
-#fej-nat-btn{position:fixed;right:14px;bottom:14px;z-index:90;padding:6px 12px;border-radius:999px;border:1px solid rgba(225,203,215,.45);background:rgba(60,8,20,.55);color:#E1CBD7;font:500 12px Poppins,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
-#fej-nat-btn:hover{background:rgba(120,16,40,.7)}
+.fej-orn{position:absolute;top:-4px;transform-origin:50% 0;animation:fejSway 6s ease-in-out infinite alternate;opacity:.9}
+@keyframes fejSway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+@media (prefers-reduced-motion:reduce){.fej-orn{animation:none}}
+#fej-nat-btn{position:fixed;right:14px;bottom:14px;z-index:90;padding:4px 10px;border-radius:999px;border:1px solid rgba(225,203,215,.25);background:rgba(15,31,46,.55);color:rgba(225,203,215,.8);font:400 11px Poppins,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+#fej-nat-btn:hover{background:rgba(15,31,46,.85)}
 </style>
 <script id="fej-natal-js">
 (function(){
@@ -3877,33 +3872,26 @@ var pref=null;try{pref=localStorage.getItem(KEY)}catch(e){}
 var on=pref===null?season:pref==='1';
 var root=document.documentElement;
 var box=document.createElement('div');box.className='fej-nat';
-var defs='<svg width="0" height="0" style="position:absolute"><defs>'+
+var html='<svg width="0" height="0" style="position:absolute"><defs>'+
 '<radialGradient id="fejG" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#e0b04a"/><stop offset="1" stop-color="#7a4d0e"/></radialGradient>'+
 '<radialGradient id="fejR" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#d3162c"/><stop offset="1" stop-color="#5e0511"/></radialGradient>'+
 '<radialGradient id="fejS" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c3c8d2"/><stop offset="1" stop-color="#626a7a"/></radialGradient>'+
-'<linearGradient id="fejL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#d9a73a"/><stop offset="1" stop-color="#fff0a8"/></linearGradient>'+
 '</defs></svg>';
-var html=defs;
-var orn=[[4,90,34,'G',0],[9,170,26,'R',-1.2],[15,60,22,'S',-2.4],[44,50,20,'R',-.6],[52,120,30,'G',-3],[58,70,22,'S',-1.8],[78,80,26,'S',-.4],[84,160,34,'R',-2.2],[90,100,28,'G',-1],[96,200,24,'S',-3.2]];
-orn.forEach(function(o){var r=o[2],w=2*r+12,h=o[1]+2*r+16,cx=w/2,by=o[1]+r+8;
-html+='<div class="fej-orn" style="left:'+o[0]+'%;animation-delay:'+o[4]+'s;animation-duration:'+(4+Math.abs(o[4])%2)+'s"><svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+
-'<line x1="'+cx+'" y1="0" x2="'+cx+'" y2="'+(o[1]+4)+'" stroke="#f0d48a" stroke-width="1.4" opacity=".85"/>'+
-'<rect x="'+(cx-6)+'" y="'+(o[1])+'" width="12" height="9" rx="2" fill="url(#fejL)"/>'+
+var orn=[[90,60,14,'G',0],[93.5,110,11,'R',-1.5],[96.5,40,9,'S',-3]];
+orn.forEach(function(o){var r=o[2],w=2*r+8,h=o[1]+2*r+10,cx=w/2,by=o[1]+r+4;
+html+='<div class="fej-orn" style="left:'+o[0]+'%;animation-delay:'+o[4]+'s"><svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+
+'<line x1="'+cx+'" y1="0" x2="'+cx+'" y2="'+(o[1]+2)+'" stroke="#f0d48a" stroke-width="1" opacity=".7"/>'+
 '<circle cx="'+cx+'" cy="'+by+'" r="'+r+'" fill="url(#fej'+o[3]+')"/>'+
-'<ellipse cx="'+(cx-r*.35)+'" cy="'+(by-r*.4)+'" rx="'+(r*.28)+'" ry="'+(r*.16)+'" fill="#fff" opacity=".55" transform="rotate(-30 '+(cx-r*.35)+' '+(by-r*.4)+')"/></svg></div>';});
-html+='<div class="fej-rib" style="left:1%"><svg width="120" height="520" viewBox="0 0 120 520"><path d="M30 0 C90 110 -10 200 55 310 S95 430 40 515" fill="none" stroke="url(#fejL)" stroke-width="4" stroke-linecap="round"/><path d="M60 0 C10 90 90 170 40 270 S20 380 70 470" fill="none" stroke="url(#fejL)" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></svg></div>';
-html+='<div class="fej-rib" style="left:67%;animation-delay:-3s"><svg width="120" height="420" viewBox="0 0 120 420"><path d="M60 0 C10 80 100 160 50 250 S90 350 45 415" fill="none" stroke="url(#fejL)" stroke-width="3.5" stroke-linecap="round"/></svg></div>';
+'<ellipse cx="'+(cx-r*.35)+'" cy="'+(by-r*.4)+'" rx="'+(r*.28)+'" ry="'+(r*.16)+'" fill="#fff" opacity=".5" transform="rotate(-30 '+(cx-r*.35)+' '+(by-r*.4)+')"/></svg></div>';});
 box.innerHTML=html;
 var cv=document.createElement('canvas');box.insertBefore(cv,box.firstChild);
 document.body.insertBefore(box,document.body.firstChild);
 var ctx=cv.getContext('2d'),W=0,H=0,P=[],raf=0,still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-function size(){var r=window.devicePixelRatio>1?1.5:1;W=cv.width=innerWidth/1*1;H=cv.height=innerHeight}
-function mk(){var cols=['255,255,255','255,205,215','255,225,150','255,150,160'];return{x:Math.random()*W,y:Math.random()*H,r:2+Math.random()*13,a:.08+Math.random()*.4,s:Math.random()*6.28,v:.1+Math.random()*.35,c:cols[(Math.random()*cols.length)|0]}}
-function init(){size();P=[];var n=Math.min(90,Math.round(W*H/16000));for(var i=0;i<n;i++)P.push(mk())}
-function draw(t){ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
-for(var i=0;i<P.length;i++){var p=P[i],tw=.55+.45*Math.sin(t/900+p.s);var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
-g.addColorStop(0,'rgba('+p.c+','+(p.a*tw)+')');g.addColorStop(1,'rgba('+p.c+',0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();
-if(!still){p.y-=p.v;p.x+=Math.sin(t/3000+p.s)*.15;if(p.y<-20){p.y=H+20;p.x=Math.random()*W}}}
+function mk(top){return{x:Math.random()*W,y:top?-5:Math.random()*H,r:.8+Math.random()*1.8,a:.2+Math.random()*.45,s:Math.random()*6.28,v:.25+Math.random()*.55}}
+function init(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=[];var n=Math.min(55,Math.round(W*H/28000));for(var i=0;i<n;i++)P.push(mk(false))}
+function draw(t){ctx.clearRect(0,0,W,H);
+for(var i=0;i<P.length;i++){var p=P[i];ctx.fillStyle='rgba(255,255,255,'+p.a+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();
+if(!still){p.y+=p.v;p.x+=Math.sin(t/2500+p.s)*.25;if(p.y>H+5){P[i]=mk(true)}}}
 if(on&&!still&&!document.hidden)raf=requestAnimationFrame(draw)}
 function start(){cancelAnimationFrame(raf);init();raf=requestAnimationFrame(draw)}
 function apply(){root.classList.toggle('fej-natal-on',on);btn.textContent=on?'Natal: ligado':'Natal: desligado';if(on)start();else cancelAnimationFrame(raf)}
