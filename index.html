@@ -3854,54 +3854,7 @@ return false}
 return oc(m)};
 })();
 </script>
-<style id="fej-natal-css">
-html.fej-natal-on .fej-nat{display:block}
-.fej-nat{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(700px 420px at 94% 0%,rgba(195,70,90,.16) 0%,rgba(0,0,0,0) 65%)}
-.fej-nat canvas{position:absolute;inset:0;width:100%;height:100%}
-.fej-orn{position:absolute;top:-4px;transform-origin:50% 0;animation:fejSway 6s ease-in-out infinite alternate;opacity:.9}
-@keyframes fejSway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
-@media (prefers-reduced-motion:reduce){.fej-orn{animation:none}}
-#fej-nat-btn{position:fixed;right:14px;bottom:14px;z-index:90;padding:4px 10px;border-radius:999px;border:1px solid rgba(225,203,215,.25);background:rgba(15,31,46,.55);color:rgba(225,203,215,.8);font:400 11px Poppins,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
-#fej-nat-btn:hover{background:rgba(15,31,46,.85)}
-</style>
-<script id="fej-natal-js">
-(function(){
-var KEY='fejNatal',d=new Date(),m=d.getMonth(),day=d.getDate();
-var season=(m===11)||(m===0&&day<=6);
-var pref=null;try{pref=localStorage.getItem(KEY)}catch(e){}
-var on=pref===null?season:pref==='1';
-var root=document.documentElement;
-var box=document.createElement('div');box.className='fej-nat';
-var html='<svg width="0" height="0" style="position:absolute"><defs>'+
-'<radialGradient id="fejG" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#e0b04a"/><stop offset="1" stop-color="#7a4d0e"/></radialGradient>'+
-'<radialGradient id="fejR" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#d3162c"/><stop offset="1" stop-color="#5e0511"/></radialGradient>'+
-'<radialGradient id="fejS" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c3c8d2"/><stop offset="1" stop-color="#626a7a"/></radialGradient>'+
-'</defs></svg>';
-var orn=[[90,60,14,'G',0],[93.5,110,11,'R',-1.5],[96.5,40,9,'S',-3]];
-orn.forEach(function(o){var r=o[2],w=2*r+8,h=o[1]+2*r+10,cx=w/2,by=o[1]+r+4;
-html+='<div class="fej-orn" style="left:'+o[0]+'%;animation-delay:'+o[4]+'s"><svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+
-'<line x1="'+cx+'" y1="0" x2="'+cx+'" y2="'+(o[1]+2)+'" stroke="#f0d48a" stroke-width="1" opacity=".7"/>'+
-'<circle cx="'+cx+'" cy="'+by+'" r="'+r+'" fill="url(#fej'+o[3]+')"/>'+
-'<ellipse cx="'+(cx-r*.35)+'" cy="'+(by-r*.4)+'" rx="'+(r*.28)+'" ry="'+(r*.16)+'" fill="#fff" opacity=".5" transform="rotate(-30 '+(cx-r*.35)+' '+(by-r*.4)+')"/></svg></div>';});
-box.innerHTML=html;
-var cv=document.createElement('canvas');box.insertBefore(cv,box.firstChild);
-document.body.insertBefore(box,document.body.firstChild);
-var ctx=cv.getContext('2d'),W=0,H=0,P=[],raf=0,still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-function mk(top){return{x:Math.random()*W,y:top?-5:Math.random()*H,r:.8+Math.random()*1.8,a:.2+Math.random()*.45,s:Math.random()*6.28,v:.25+Math.random()*.55}}
-function init(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=[];var n=Math.min(55,Math.round(W*H/28000));for(var i=0;i<n;i++)P.push(mk(false))}
-function draw(t){ctx.clearRect(0,0,W,H);
-for(var i=0;i<P.length;i++){var p=P[i];ctx.fillStyle='rgba(255,255,255,'+p.a+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();
-if(!still){p.y+=p.v;p.x+=Math.sin(t/2500+p.s)*.25;if(p.y>H+5){P[i]=mk(true)}}}
-if(on&&!still&&!document.hidden)raf=requestAnimationFrame(draw)}
-function start(){cancelAnimationFrame(raf);init();raf=requestAnimationFrame(draw)}
-function apply(){root.classList.toggle('fej-natal-on',on);btn.textContent=on?'Natal: ligado':'Natal: desligado';if(on)start();else cancelAnimationFrame(raf)}
-var btn=document.createElement('button');btn.id='fej-nat-btn';btn.type='button';
-btn.onclick=function(){on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}apply()};
-document.body.appendChild(btn);
-addEventListener('resize',function(){if(on)start()});
-document.addEventListener('visibilitychange',function(){if(on&&!document.hidden)start()});
-apply();
-})();
-</script>
+
+
 </body>
 </html>
