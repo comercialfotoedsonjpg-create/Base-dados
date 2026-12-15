@@ -526,7 +526,7 @@ body,button,input,select,textarea{font-family:'Poppins','Manrope',sans-serif}
 
 <aside class="sidebar">
   <div class="brand">
-    <div class="brand-logo"><img src="logo-foto-edson.png" alt="Foto Edson JPG 2027"><div class="brand-logo-sub">Base de Dados de Clientes</div></div>
+    <div class="brand-logo"><img src="logo-foto-edson-rosa.png" alt="Foto Edson JPG 2027"><div class="brand-logo-sub">Base de Dados de Clientes</div></div>
     <div class="brand-avatar-wrap">
       <div class="brand-photo-placeholder">EJ</div>
       <div>
@@ -2916,7 +2916,7 @@ function renderBebes(){
     const nextEv=babyNextEvent(b);
     const calBadge=nextEv?` <span class="tag t-done" title="${(nextEv.time||'')}${nextEv.local?' · '+nextEv.local:''}">📅 Já no calendário · ${fmtD(nextEv.date)}</span>`:'';
     return`<div class="baby-card${mesInfo&&!mesInfo.done?' pend-hl':''}"${(b.dropped||b.archived)?' style="opacity:.55"':''}>
-      ${b.noPhotos?'<div style="background:#f04444;color:#fff;font-weight:700;font-size:12px;padding:6px 10px;border-radius:10px 10px 0 0;margin:-1px -1px 8px -1px;display:flex;align-items:center;gap:6px">🚫 NÃO PUBLICAR FOTOS</div>':''}<div class="baby-card-head">
+      ${b.noPhotos?'<div style="background:linear-gradient(135deg,#C38EB4,#E58CA0);color:#0F1F2E;font-weight:700;font-size:12px;padding:6px 10px;border-radius:10px 10px 0 0;margin:-1px -1px 8px -1px;display:flex;align-items:center;gap:6px">🚫 NÃO PUBLICAR FOTOS</div>':''}<div class="baby-card-head">
         <div class="baby-av" style="position:relative">👶${nextEv?'<span title="Ja agendado na Agenda" style="position:absolute;top:-2px;right:-2px;width:13px;height:13px;border-radius:50%;background:var(--sched);border:2px solid var(--surface2)"></span>':''}</div>
         <div style="flex:1;min-width:0"><div class="baby-name">${b.name}${b.archived?' <span class="tag t-meta">Arquivado</span>':''}${b.dropped?' <span class="tag t-canc">Desistiu</span>':''}${mesBadge}${calBadge}</div><div class="baby-meta">Mãe: ${b.mae||'—'} · Nasceu ${fmtD(b.birthdate)}</div></div>
       </div>
