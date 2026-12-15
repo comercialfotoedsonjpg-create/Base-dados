@@ -3827,5 +3827,32 @@ var orig=window.showView;
 window.showView=function(v,el){orig.apply(this,arguments);if(v==='chat'){build();showPanel('panel-chat');renderChat();}};
 })();
 </script>
+<script id="fej-pw-delete">
+(function(){
+var H='b70269488c400ab5b834c78f8928d85803dc011e66f28dff4219ef8c7c10a28a';
+function sha(s){s=unescape(encodeURIComponent(s));var K=[],h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],i,j,n=0,p=2,w=[],l=s.length;
+while(n<64){var ok=1;for(var d=2;d*d<=p;d++){if(p%d===0){ok=0;break}}if(ok){K[n++]=(Math.pow(p,1/3)%1*4294967296)|0}p++}
+for(i=0;i<l;i++)w[i>>2]|=s.charCodeAt(i)<<(24-(i%4)*8);
+w[l>>2]|=0x80<<(24-(l%4)*8);w[((l+64>>9)<<4)+15]=l*8;
+for(i=0;i<w.length;i+=16){var a=h.slice(0),W=[];
+for(j=0;j<64;j++){if(j<16){W[j]=w[i+j]|0}else{var g=W[j-15],f=W[j-2];W[j]=(W[j-16]+(((g>>>7)|(g<<25))^((g>>>18)|(g<<14))^(g>>>3))+W[j-7]+(((f>>>17)|(f<<15))^((f>>>19)|(f<<13))^(f>>>10)))|0}
+var e=a[4],t1=(a[7]+(((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7)))+((e&a[5])^(~e&a[6]))+K[j]+W[j])|0;
+var A=a[0],t2=((((A>>>2)|(A<<30))^((A>>>13)|(A<<19))^((A>>>22)|(A<<10)))+((A&a[1])^(A&a[2])^(a[1]&a[2])))|0;
+a=[(t1+t2)|0,a[0],a[1],a[2],(a[3]+t1)|0,a[4],a[5],a[6]]}
+for(j=0;j<8;j++)h[j]=(h[j]+a[j])|0}
+return h.map(function(x){return('00000000'+(x>>>0).toString(16)).slice(-8)}).join('')}
+window.__fejSha=sha;
+var oc=window.confirm.bind(window);
+window.confirm=function(m){
+if(/elimin|apag|remov|delet/i.test(String(m||''))){
+if(!oc(m))return false;
+var p=window.prompt('Senha para apagar:');
+if(p===null)return false;
+if(sha('fej-crm-v1|'+p)===H)return true;
+window.alert('Senha errada. Nada foi apagado.');
+return false}
+return oc(m)};
+})();
+</script>
 </body>
 </html>
