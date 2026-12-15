@@ -570,6 +570,43 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#C38
 /* quem prefere sem movimento */
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style id="tema-chat">
+.chat-wrap{display:grid;grid-template-columns:300px 1fr;gap:14px;padding:16px 20px;height:calc(100vh - 120px);min-height:420px}
+.chat-side,.chat-main{background:rgba(22,41,59,.55);border:1px solid rgba(195,142,180,.22);border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.chat-side input{margin:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(134,168,207,.3);background:rgba(15,31,46,.6);color:#EEF2F8;font:inherit;font-size:13px}
+#chat-list{overflow-y:auto;flex:1;padding:0 8px 10px}
+.chat-item{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;cursor:pointer;transition:background .2s,transform .2s}
+.chat-item:hover{background:rgba(195,142,180,.12);transform:translateX(3px)}
+.chat-item.on{background:linear-gradient(135deg,rgba(195,142,180,.28),rgba(134,168,207,.22))}
+.chat-av{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;background:rgba(195,142,180,.25);color:#E1CBD7}
+.chat-it-t{min-width:0;flex:1}.chat-it-n{font-size:13px;font-weight:600;color:#EEF2F8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-it-s{font-size:11.5px;color:#9DB8D8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-it-d{font-size:10px;color:#6F8CAE;flex-shrink:0}
+.chat-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(195,142,180,.18)}
+.chat-head .n{font-weight:600;font-size:15px;color:#EEF2F8}.chat-head .s{font-size:12px;color:#9DB8D8}
+.chat-chs{margin-left:auto;display:flex;gap:6px}
+.chat-ch{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:20px;border:1px solid rgba(134,168,207,.3);background:transparent;color:#9DB8D8;font:inherit;font-size:12px;cursor:pointer;transition:all .2s}
+.chat-ch.on{background:linear-gradient(135deg,rgba(195,142,180,.35),rgba(134,168,207,.3));color:#fff;border-color:rgba(195,142,180,.6)}
+.chat-ch.off{opacity:.4;cursor:not-allowed}
+#chat-thread{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.cb{max-width:75%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word;animation:fe-in .25s ease}
+.cb.out{align-self:flex-end;background:linear-gradient(135deg,rgba(195,142,180,.38),rgba(134,168,207,.3));color:#fff;border-bottom-right-radius:4px}
+.cb.in{align-self:flex-start;background:rgba(38,66,90,.8);color:#EEF2F8;border-bottom-left-radius:4px}
+.cb .m{display:flex;align-items:center;gap:5px;font-size:10px;color:#C9D6E6;opacity:.8;margin-top:4px;justify-content:flex-end}
+.cb .m i{width:12px!important;height:12px!important}
+.chat-empty{margin:auto;text-align:center;color:#9DB8D8;font-size:13px;padding:20px}
+.chat-quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px 0}
+.chat-quick button{padding:5px 10px;border-radius:14px;border:1px solid rgba(195,142,180,.3);background:rgba(195,142,180,.1);color:#E1CBD7;font:inherit;font-size:11.5px;cursor:pointer;transition:all .2s}
+.chat-quick button:hover{background:rgba(195,142,180,.25);transform:translateY(-1px)}
+.chat-in{display:flex;gap:8px;padding:12px 16px 14px;align-items:flex-end}
+.chat-in textarea{flex:1;resize:none;min-height:42px;max-height:120px;padding:10px 12px;border-radius:12px;border:1px solid rgba(134,168,207,.3);background:rgba(15,31,46,.6);color:#EEF2F8;font:inherit;font-size:13.5px}
+.chat-mode{padding:9px 11px;border-radius:12px;border:1px solid rgba(134,168,207,.3);background:transparent;color:#9DB8D8;font:inherit;font-size:11.5px;cursor:pointer;white-space:nowrap}
+.chat-mode.in{background:rgba(134,168,207,.25);color:#fff}
+.chat-send{padding:10px 16px;border-radius:12px;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:13px;color:#0F1F2E;background:linear-gradient(135deg,#C38EB4,#86A8CF);transition:transform .2s,box-shadow .2s}
+.chat-send:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(195,142,180,.3)}
+.chat-hint{font-size:11px;color:#6F8CAE;padding:0 16px 10px}
+@media(max-width:800px){.chat-wrap{grid-template-columns:1fr;height:auto}.chat-side{max-height:230px}.chat-main{min-height:480px}}
+</style>
 </head>
 <body>
 
@@ -3728,5 +3765,67 @@ try{
 </script>
   <div id="login-gate"><div class="lg-card"><h2 class="lg-title">Entrar</h2><p class="lg-sub">Bem-vindo de volta! Entre na sua conta</p><div class="lg-field"><input id="login-email" type="email" placeholder="Email" autocomplete="username"><i class="ti ti-user"></i></div><div class="lg-field"><input id="login-password" type="password" placeholder="Senha" autocomplete="current-password"><i class="ti ti-eye-off lg-eye" id="login-eye" onclick="var p=document.getElementById('login-password'),sh=p.type==='password';p.type=sh?'text':'password';this.className='ti '+(sh?'ti-eye':'ti-eye-off')+' lg-eye'"></i></div><button id="login-btn">Entrar</button><div id="login-error"></div><div id="login-forgot">Esqueceu a password?</div><div class="lg-foot">Foto Edson JPG</div></div></div>
   <script>document.getElementById('login-btn').addEventListener('click',function(){var email=document.getElementById('login-email').value;var pass=document.getElementById('login-password').value;document.getElementById('login-error').textContent='';firebase.auth().signInWithEmailAndPassword(email,pass).catch(function(err){document.getElementById('login-error').textContent='Email ou password incorretos.';});});document.getElementById('login-password').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('login-btn').click();});document.getElementById('login-forgot').addEventListener('click',function(){var email=document.getElementById('login-email').value;var errEl=document.getElementById('login-error');if(!email){errEl.style.color='#f87171';errEl.textContent='Escreve o teu email acima primeiro.';return;}firebase.auth().sendPasswordResetEmail(email).then(function(){errEl.style.color='#4ade80';errEl.textContent='Email de recuperacao enviado! Verifica a tua caixa de entrada.';}).catch(function(err){errEl.style.color='#f87171';errEl.textContent='Nao foi possivel enviar o email. Verifica se esta correcto.';});});</script>
+<script id="chat-crm">
+(function(){
+var sel=null,mode='out',ch='wa',q='';
+var QUICK=[['Olá','Olá {nome}! Tudo bem? Aqui é o Edson, da Foto Edson JPG. '],['Confirmar sessão','Olá {nome}! Só a confirmar a tua sessão. Continua tudo certo?'],['Fotos prontas','Olá {nome}! As tuas fotos já estão prontas. Vou enviar-tas já a seguir.'],['Valores','Olá {nome}! Vou enviar-te os valores e os horários disponíveis.'],['Testemunho','Olá {nome}, obrigado pela confiança! Foi um prazer fotografar-te. Se puderes, deixa-nos um testemunho.']];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]});}
+function first(n){return String(n||'').trim().split(/\s+/)[0]||'';}
+function dg(p){return String(p||'').replace(/\D/g,'');}
+function fmt(ts){var d=new Date(ts);return d.toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});}
+function lastMsg(c){var a=c.chat||[];return a[a.length-1];}
+function find(id){for(var i=0;i<clients.length;i++){if(String(clients[i].id)===String(id))return clients[i];}return null;}
+function list(){var s=q.toLowerCase();return clients.filter(function(c){var has=(c.phone&&String(c.phone).trim())||(c.facebook&&String(c.facebook).trim());if(!has)return false;if(!s)return true;return (String(c.name||'').toLowerCase().indexOf(s)>-1)||(String(c.phone||'').indexOf(s)>-1);}).sort(function(a,b){var x=lastMsg(a),y=lastMsg(b);var tx=x?x.t:0,ty=y?y.t:0;if(tx!==ty)return ty-tx;return String(a.name||'').localeCompare(String(b.name||''));});}
+function build(){
+ var ag=document.getElementById('panel-agenda');if(!ag||document.getElementById('panel-chat'))return;
+ var p=document.createElement('div');p.className='panel';p.id='panel-chat';
+ p.innerHTML='<div class="topbar"><div><div class="page-title">Chat</div><div class="page-sub">Conversas com clientes por WhatsApp e Facebook</div></div></div><div class="chat-wrap"><aside class="chat-side"><input id="chat-q" placeholder="Procurar cliente..." autocomplete="off"><div id="chat-list"></div></aside><section class="chat-main" id="chat-main"></section></div>';
+ ag.parentNode.appendChild(p);
+ var nb=document.querySelector('.nav-item[onclick*="agenda"]');
+ if(nb&&!document.getElementById('nav-chat')){var b=document.createElement('button');b.id='nav-chat';b.className='nav-item';b.setAttribute('onclick',"showView('chat',this)");b.innerHTML='<i class="ti ti-messages ni-icon" aria-hidden="true"></i><span>Chat</span>';nb.parentNode.insertBefore(b,nb.nextSibling);}
+ p.addEventListener('click',function(e){
+  var it=e.target.closest('[data-cid]');if(it){sel=it.getAttribute('data-cid');var c=find(sel);ch=(c&&c.phone&&String(c.phone).trim())?'wa':'fb';mode='out';renderList();renderMain();return;}
+  var qb=e.target.closest('[data-q]');if(qb){var c2=find(sel);var ta=document.getElementById('chat-ta');if(c2&&ta){ta.value=QUICK[+qb.getAttribute('data-q')][1].replace('{nome}',first(c2.name));ta.focus();}return;}
+  var cb=e.target.closest('[data-ch]');if(cb&&!cb.classList.contains('off')){ch=cb.getAttribute('data-ch');var t=document.getElementById('chat-ta');var v=t?t.value:'';renderMain();t=document.getElementById('chat-ta');if(t)t.value=v;return;}
+  if(e.target.closest('#chat-mode')){mode=mode==='out'?'in':'out';var t2=document.getElementById('chat-ta');var v2=t2?t2.value:'';renderMain();t2=document.getElementById('chat-ta');if(t2){t2.value=v2;t2.focus();}return;}
+  if(e.target.closest('#chat-send')){send();return;}
+ });
+ p.addEventListener('input',function(e){if(e.target.id==='chat-q'){q=e.target.value;renderList();}});
+ p.addEventListener('keydown',function(e){if(e.target.id==='chat-ta'&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();send();}});
+}
+function renderList(){
+ var el=document.getElementById('chat-list');if(!el)return;var l=list();
+ if(!l.length){el.innerHTML='<div class="chat-empty">Nenhum cliente com telemóvel ou Facebook.</div>';return;}
+ el.innerHTML=l.slice(0,300).map(function(c){var m=lastMsg(c);return '<div class="chat-item'+(String(c.id)===String(sel)?' on':'')+'" data-cid="'+esc(c.id)+'"><div class="chat-av">'+esc(first(c.name).charAt(0).toUpperCase())+'</div><div class="chat-it-t"><div class="chat-it-n">'+esc(c.name)+'</div><div class="chat-it-s">'+(m?esc((m.dir==='out'?'Tu: ':'')+m.text):esc(c.phone||'Facebook'))+'</div></div>'+(m?'<div class="chat-it-d">'+esc(fmt(m.t).slice(0,5))+'</div>':'')+'</div>';}).join('');
+}
+function renderMain(){
+ var el=document.getElementById('chat-main');if(!el)return;var c=find(sel);
+ if(!c){el.innerHTML='<div class="chat-empty">Escolhe um cliente à esquerda para começar a conversa.</div>';return;}
+ var hasP=!!(c.phone&&String(c.phone).trim()),hasF=!!(c.facebook&&String(c.facebook).trim());
+ if(ch==='wa'&&!hasP)ch='fb';if(ch==='fb'&&!hasF)ch='wa';
+ var msgs=(c.chat||[]).map(function(m){return '<div class="cb '+m.dir+'">'+esc(m.text)+'<div class="m"><i class="ti ti-brand-'+(m.ch==='fb'?'facebook':'whatsapp')+'"></i>'+esc(fmt(m.t))+'</div></div>';}).join('');
+ el.innerHTML='<div class="chat-head"><div class="chat-av">'+esc(first(c.name).charAt(0).toUpperCase())+'</div><div><div class="n">'+esc(c.name)+'</div><div class="s">'+esc(c.phone||'Sem telemóvel')+'</div></div><div class="chat-chs"><button class="chat-ch'+(ch==='wa'?' on':'')+(hasP?'':' off')+'" data-ch="wa"><i class="ti ti-brand-whatsapp"></i>WhatsApp</button><button class="chat-ch'+(ch==='fb'?' on':'')+(hasF?'':' off')+'" data-ch="fb"><i class="ti ti-brand-facebook"></i>Facebook</button></div></div>'
+ +'<div id="chat-thread">'+(msgs||'<div class="chat-empty">Ainda sem mensagens com este cliente.</div>')+'</div>'
+ +'<div class="chat-quick">'+QUICK.map(function(x,i){return '<button data-q="'+i+'">'+esc(x[0])+'</button>';}).join('')+'</div>'
+ +'<div class="chat-in"><button class="chat-mode'+(mode==='in'?' in':'')+'" id="chat-mode" title="Alternar entre enviar e registar resposta do cliente">'+(mode==='in'?'Resposta do cliente':'A enviar')+'</button><textarea id="chat-ta" rows="1" placeholder="'+(mode==='in'?'Cola aqui a resposta do cliente...':'Escreve a mensagem...')+'"></textarea><button class="chat-send" id="chat-send">'+(mode==='in'?'Registar':'Enviar')+'</button></div>'
+ +'<div class="chat-hint">Enviar abre o '+(ch==='fb'?'Facebook (a mensagem fica copiada para colares)':'WhatsApp com a mensagem pronta')+'. Cmd/Ctrl + Enter também envia.</div>';
+ var th=document.getElementById('chat-thread');if(th)th.scrollTop=th.scrollHeight;
+}
+function send(){
+ var c=find(sel);var ta=document.getElementById('chat-ta');if(!c||!ta)return;var txt=ta.value.trim();if(!txt)return;
+ if(mode==='out'){
+  if(ch==='wa'){if(!dg(c.phone)){toast('Sem telemóvel','!');return;}window.open('https://wa.me/'+dg(c.phone)+'?text='+encodeURIComponent(txt),'_blank');}
+  else{if(!c.facebook){toast('Sem link de Facebook','!');return;}openFB(c.facebook,txt);}
+ }
+ c.chat=c.chat||[];c.chat.push({t:Date.now(),ch:ch,dir:mode,text:txt});
+ var keep=mode;mode='out';save();
+ renderList();renderMain();toast(keep==='out'?'Mensagem enviada':'Resposta registada','✓');
+}
+window.renderChat=function(){build();renderList();renderMain();};
+build();
+var orig=window.showView;
+window.showView=function(v,el){orig.apply(this,arguments);if(v==='chat'){build();showPanel('panel-chat');renderChat();}};
+})();
+</script>
 </body>
 </html>
