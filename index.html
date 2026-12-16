@@ -629,6 +629,17 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#C38
 .cal-day.today{box-shadow:0 0 0 2px rgba(150,195,255,.95),0 8px 24px rgba(90,150,235,.45)!important}
 .cal-day.today:has(.cal-chip){border-color:rgba(150,195,255,.95)!important}
 @media(max-width:700px){.cal-grid{gap:5px!important;padding:8px!important}.cal-day{min-height:70px!important;border-radius:10px!important}.cal-day .cal-daynum{font-size:16px!important;padding:5px 7px 3px!important}}
+
+/* v-transp */
+.cal-grid{background:transparent!important;border-color:rgba(255,255,255,.12)!important}
+.cal-grid .cal-day,.cal-grid .cal-day:has(.cal-chip),.cal-grid .cal-day.today,.cal-grid .cal-day.today:has(.cal-chip){background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important;backdrop-filter:none!important}
+.cal-grid .cal-day.today,.cal-grid .cal-day.today:has(.cal-chip){border:1.5px solid rgba(150,195,255,.9)!important;box-shadow:0 0 14px rgba(120,170,255,.35)!important}
+.cal-grid .cal-day.outside{background:transparent!important;border:1px dashed rgba(255,255,255,.10)!important}
+.cal-grid .cal-day .cal-chip{background:rgba(134,168,207,.22)!important;box-shadow:inset 4px 0 0 #86A8CF!important;border-top:1px solid rgba(255,255,255,.08)!important}
+.cal-grid .cal-day .cal-chip.aniv{background:rgba(225,163,200,.22)!important;box-shadow:inset 4px 0 0 #E1A3C8!important}
+.cal-grid .cal-day .cal-chip.mesv{background:rgba(185,166,224,.22)!important;box-shadow:inset 4px 0 0 #B9A6E0!important}
+.cal-grid .cal-day .cal-chip.natal{background:rgba(229,140,160,.24)!important;box-shadow:inset 4px 0 0 #E58CA0!important}
+.cal-grid .cal-day .cal-chip.ev-inactive{background:rgba(138,151,168,.14)!important;box-shadow:inset 4px 0 0 #8A97A8!important}
 </style>
 </head>
 <body>
