@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Escrever artigo — Foto Edson JPG</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1F2E;--s1:#16293B;--pink:#C38EB4;--pale:#E1CBD7;--blue:#86A8CF;--text:#EEF2F8;--t2:#9DB8D8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);padding:24px 16px 80px;min-height:100vh}
+.w{max-width:680px;margin:0 auto}
+h1{font-family:'Playfair Display',serif;font-size:30px;margin-bottom:6px}
+p.s{color:var(--t2);font-size:14px;margin-bottom:22px}
+.box{background:rgba(22,41,59,.7);border:1px solid rgba(195,142,180,.25);border-radius:18px;padding:22px;margin-bottom:22px}
+label{display:block;font-size:13px;color:var(--t2);margin:14px 0 6px}
+input[type=text],textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(134,168,207,.35);background:#0F1F2E;color:var(--text);font:400 15px 'Poppins',sans-serif}
+textarea{min-height:240px;resize:vertical}
+input[type=file]{color:var(--t2);font-size:13px}
+button{padding:13px 24px;border-radius:40px;border:0;cursor:pointer;font:600 14px 'Poppins',sans-serif;background:linear-gradient(135deg,var(--pink),var(--blue));color:#0F1F2E;margin-top:18px}
+button.g{background:rgba(255,255,255,.08);color:var(--text);border:1px solid rgba(195,142,180,.4);margin:0 0 0 8px;padding:8px 14px;font-size:12px}
+#prev{max-width:240px;border-radius:12px;margin-top:10px;display:none}
+.msg{padding:12px 14px;border-radius:12px;margin-top:14px;font-size:14px;display:none}
+.ok{background:rgba(110,200,150,.15);color:#9be8bd}.er{background:rgba(240,120,120,.15);color:#ffb0b0}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(195,142,180,.15);font-size:14px}
+.row:last-child{border:0}
+a{color:var(--pale)}
+</style>
+</head>
+<body><div class="w">
+<h1>Escrever artigo</h1>
+<p class="s">Escreve, junta uma foto e publica. Aparece logo no blog do site.</p>
+<div id="need" class="box" style="display:none">Primeiro entra no CRM com o teu email e password, depois volta a abrir esta página.<br><br><a href="index.html">Abrir o CRM</a></div>
+<div id="app" style="display:none">
+ <div class="box">
+  <label>Título</label><input type="text" id="t" maxlength="120" placeholder="Ex: Como preparar a sessão de grávida">
+  <label>Texto</label><textarea id="x" placeholder="Escreve aqui o artigo. Linha em branco separa parágrafos."></textarea>
+  <label>Foto (opcional)</label><input type="file" id="f" accept="image/*"><img id="prev" alt="">
+  <button id="pub">Publicar no site</button>
+  <div class="msg" id="m"></div>
+ </div>
+ <div class="box"><b>Artigos publicados</b><div id="ls" style="margin-top:10px"></div></div>
+</div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+var CFG={apiKey:"AIzaSyAtnI-G6-B2OF7sulM_YDRhjC7DXpzm_Yg",authDomain:"foto-edson-jpg-crm.firebaseapp.com",databaseURL:"https://foto-edson-jpg-crm-default-rtdb.firebaseio.com",projectId:"foto-edson-jpg-crm",storageBucket:"foto-edson-jpg-crm.firebasestorage.app",messagingSenderId:"849247885489",appId:"1:849247885489:web:bb44ac4d0806e8074e2a9"};
+firebase.initializeApp(CFG);
+var $=function(i){return document.getElementById(i)},foto='',ref=null;
+function msg(t,ok){var m=$('m');m.textContent=t;m.className='msg '+(ok?'ok':'er');m.style.display='block'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+$('f').addEventListener('change',function(){
+ var f=this.files[0];if(!f){foto='';$('prev').style.display='none';return}
+ var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
+  var s=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);foto=c.toDataURL('image/jpeg',.8);$('prev').src=foto;$('prev').style.display='block'};im.src=r.result};r.readAsDataURL(f)});
+function lista(){ref.on('value',function(s){var d=s.val()||{},k=Object.keys(d).sort().reverse();
+ $('ls').innerHTML=k.length?k.map(function(i){return '<div class="row"><span>'+esc(d[i].titulo)+'</span><button class="g" data-k="'+i+'">Apagar</button></div>'}).join(''):'<span style="color:#9DB8D8">Ainda não há artigos.</span>'})}
+$('ls').addEventListener('click',function(e){var k=e.target.getAttribute('data-k');if(k&&confirm('Apagar este artigo?'))ref.child(k).remove()});
+$('pub').onclick=function(){
+ var t=$('t').value.trim(),x=$('x').value.trim();
+ if(!t||!x){msg('Escreve o título e o texto.',false);return}
+ $('pub').disabled=true;
+ ref.push({titulo:t,texto:x,foto:foto,data:new Date().toISOString(),publicado:true}).then(function(){
+  $('t').value='';$('x').value='';$('f').value='';foto='';$('prev').style.display='none';$('pub').disabled=false;msg('Publicado! Já aparece no blog.',true)
+ }).catch(function(){$('pub').disabled=false;msg('Não deu para publicar. Verifica se as regras do Firebase foram atualizadas.',false)})};
+firebase.auth().onAuthStateChanged(function(u){
+ if(u){$('need').style.display='none';$('app').style.display='block';ref=firebase.database().ref('blogPosts');lista()}
+ else{$('app').style.display='none';$('need').style.display='block'}});
+</script>
+</body>
+</html>
