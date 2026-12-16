@@ -614,7 +614,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#C38
 .cal-day .cal-daynum{font-family:inherit!important;text-align:right!important;font-size:28px!important;font-weight:800!important;line-height:1!important;color:#EEF2F8!important;padding:10px 14px 8px!important;background:transparent!important;width:auto!important;height:auto!important}
 .cal-day:has(.cal-chip){background:rgba(236,140,190,.42)!important;border-color:rgba(245,170,210,.75)!important}
 .cal-day:has(.cal-chip) .cal-daynum{color:#fff!important}
-.cal-day.today{background:rgba(90,150,235,.55)!important;border-color:rgba(140,185,250,.95)!important;transform:rotate(-1.5deg) scale(1.03)}
+.cal-day.today{background:rgba(90,150,235,.55)!important;border-color:rgba(140,185,250,.95)!important;transform:none!important}
 .cal-day.today .cal-daynum{color:#fff!important}
 .cal-day.outside{background:transparent!important;border:1px dashed rgba(134,168,207,.30)!important;box-shadow:none!important;opacity:.5}
 .cal-day.outside .cal-daynum{color:#9DB8D8!important}
@@ -626,6 +626,12 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#C38
 .cal-chip.natal{box-shadow:inset 5px 0 0 #E5646E!important;background:rgba(229,100,110,.30)!important}
 .cal-chip.ev-inactive{box-shadow:inset 5px 0 0 #8A97A8!important;opacity:.6}
 .cal-chip{padding-left:14px!important}
+.cal-day.today{box-shadow:0 0 0 2px rgba(150,195,255,.95),0 8px 24px rgba(90,150,235,.45)!important}
+.cal-day:has(.cal-chip.sess){background:rgba(90,150,235,.30)!important;border-color:rgba(130,180,250,.60)!important}
+.cal-day:has(.cal-chip.mesv){background:rgba(181,156,240,.34)!important;border-color:rgba(200,180,250,.65)!important}
+.cal-day:has(.cal-chip.aniv){background:rgba(236,140,190,.38)!important;border-color:rgba(245,170,210,.70)!important}
+.cal-day:has(.cal-chip.natal){background:rgba(229,100,110,.34)!important;border-color:rgba(240,140,150,.70)!important}
+.cal-day.today:has(.cal-chip){border-color:rgba(150,195,255,.95)!important}
 @media(max-width:700px){.cal-grid{gap:5px!important;padding:8px!important}.cal-day{min-height:70px!important;border-radius:10px!important}.cal-day .cal-daynum{font-size:16px!important;padding:5px 7px 3px!important}}
 </style>
 </head>
