@@ -641,6 +641,9 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#C38
 .cal-grid .cal-day .cal-chip.natal{background:rgba(229,140,160,.24)!important;box-shadow:inset 4px 0 0 #E58CA0!important}
 .cal-grid .cal-day .cal-chip.ev-inactive{background:rgba(138,151,168,.14)!important;box-shadow:inset 4px 0 0 #8A97A8!important}
 </style>
+<style id="fej-cal-past">.cal-grid .cal-day.past{opacity:.38!important}.cal-grid .cal-day.past .cal-daynum{font-weight:500!important;color:#9DB8D8!important}.cal-grid .cal-day.past:hover{opacity:.8!important}</style>
+<script id="fej-cal-past-js">(function(){function mark(){var n=new Date(),t=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");document.querySelectorAll(".cal-day").forEach(function(d){var m=(d.getAttribute("onclick")||"").match(/\d{4}-\d{2}-\d{2}/);if(!m)return;var p=m[0]<t;if(p!==d.classList.contains("past"))d.classList.toggle("past",p)})}function init(){mark();var l=document.getElementById("agenda-list");new MutationObserver(mark).observe(document.body,{childList:true,subtree:true})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();</script>
+
 </head>
 <body>
 
