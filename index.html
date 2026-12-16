@@ -3793,7 +3793,7 @@ function publishAvailability(){
     const counts={};
     clients.forEach(c=>{ if(c.session && (c.status==='sched'||c.status==='done')){ counts[c.session]=(counts[c.session]||0)+1; } });
     if(typeof agenda!=='undefined' && agenda && agenda.events){
-      agenda.events.forEach(e=>{ if(e.date){ counts[e.date]=(counts[e.date]||0)+1; } });
+      agenda.events.forEach(e=>{ if(e.date){ counts[e.date]=(counts[e.date]||0)+1; } if(e.date&&e.time&&/^\d{2}:\d{2}/.test(e.time)){counts[e.date+'_'+e.time.slice(0,2)+e.time.slice(3,5)]=1;} });
     }
     if(typeof fbRef!=='undefined' && fbRef) fbRef.root.child('publicAvailability').set(counts);
   }catch(e){}
@@ -3802,6 +3802,7 @@ try{
   const __origSave = save;
   save = function(){ __origSave.apply(this, arguments); publishAvailability(); };
 }catch(e){}
+setTimeout(function(){try{if(typeof clients!=='undefined'&&clients&&clients.length)publishAvailability()}catch(e){}},10000);
 </script>
   <div id="login-gate"><div class="lg-card"><h2 class="lg-title">Entrar</h2><p class="lg-sub">Bem-vindo de volta! Entre na sua conta</p><div class="lg-field"><input id="login-email" type="email" placeholder="Email" autocomplete="username"><i class="ti ti-user"></i></div><div class="lg-field"><input id="login-password" type="password" placeholder="Senha" autocomplete="current-password"><i class="ti ti-eye-off lg-eye" id="login-eye" onclick="var p=document.getElementById('login-password'),sh=p.type==='password';p.type=sh?'text':'password';this.className='ti '+(sh?'ti-eye':'ti-eye-off')+' lg-eye'"></i></div><button id="login-btn">Entrar</button><div id="login-error"></div><div id="login-forgot">Esqueceu a password?</div><div class="lg-foot">Foto Edson JPG</div></div></div>
   <script>document.getElementById('login-btn').addEventListener('click',function(){var email=document.getElementById('login-email').value;var pass=document.getElementById('login-password').value;document.getElementById('login-error').textContent='';firebase.auth().signInWithEmailAndPassword(email,pass).catch(function(err){document.getElementById('login-error').textContent='Email ou password incorretos.';});});document.getElementById('login-password').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('login-btn').click();});document.getElementById('login-forgot').addEventListener('click',function(){var email=document.getElementById('login-email').value;var errEl=document.getElementById('login-error');if(!email){errEl.style.color='#f87171';errEl.textContent='Escreve o teu email acima primeiro.';return;}firebase.auth().sendPasswordResetEmail(email).then(function(){errEl.style.color='#4ade80';errEl.textContent='Email de recuperacao enviado! Verifica a tua caixa de entrada.';}).catch(function(err){errEl.style.color='#f87171';errEl.textContent='Nao foi possivel enviar o email. Verifica se esta correcto.';});});</script>
