@@ -140,8 +140,8 @@ body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min
         <label>Mensagem</label>
         <textarea class="ftextarea" id="f-notes" placeholder="Alguma ideia, referência ou pedido especial?"></textarea>
       </div>
-      <button type="submit" class="btn"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i>&nbsp; Enviar pedido por WhatsApp</button>
-      <div class="hint">Vais ser redirecionado para o WhatsApp para confirmar o envio.</div>
+      <button type="submit" class="btn"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i>&nbsp; Pedir esta sessão</button>
+      <div class="hint">O teu pedido fica pendente até o Edson aprovar. Respondemos por WhatsApp.</div>
     </form>
 
     <div class="confirm" id="confirmBox">
@@ -268,6 +268,7 @@ document.getElementById('bookForm').addEventListener('submit', function(e){
     return;
   }
 
+  if(!date||!time){alert('Escolhe o dia no calendário e a hora.');return;}
   let msg = `Olá! Gostaria de marcar uma sessão.\n\n`;
   msg += `*Nome:* ${name}\n`;
   msg += `*WhatsApp:* ${phone}\n`;
@@ -281,7 +282,8 @@ document.getElementById('bookForm').addEventListener('submit', function(e){
   if(notes) msg += `*Mensagem:* ${notes}\n`;
 
   const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
-  window.open(url, '_blank');
+  var cp=document.querySelector('#confirmBox p');var payload={name:name,phone:phone,email:email,fb:fb,type:type,date:date,time:time,notes:notes,status:'pending',createdAt:Date.now()};
+  fetch(FB_URL.replace('publicAvailability','bookingRequests'),{method:'POST',body:JSON.stringify(payload)}).then(function(r){if(!r.ok)throw 0;cp.textContent='Recebemos o teu pedido para '+date.split('-').reverse().join('/')+' às '+time+'. Vamos confirmar por WhatsApp assim que for aprovado.';}).catch(function(){cp.innerHTML='Não foi possível enviar automaticamente. <a href="'+url+'" target="_blank" rel="noopener" style="color:#E1CBD7;text-decoration:underline">Toca aqui para enviar por WhatsApp</a>.';window.open(url,'_blank');});
 
   document.getElementById('bookForm').classList.add('off');
   document.getElementById('confirmBox').classList.add('on');
