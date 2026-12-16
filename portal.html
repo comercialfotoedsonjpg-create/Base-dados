@@ -148,6 +148,21 @@ body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min
       <i class="ti ti-circle-check" aria-hidden="true"></i>
       <h3>Pedido pronto!</h3>
       <p>Abrimos o WhatsApp com a tua mensagem. É só confirmar o envio por lá.</p>
+      <div id="payBox" style="text-align:left;margin:16px 0;padding:14px 16px;border:1px solid rgba(195,142,180,.45);border-radius:14px;background:rgba(255,255,255,.06);font-size:14px;line-height:1.6">
+        <strong>Para reservar a data, paga o sinal por transferência:</strong><br>
+        <span id="sinalLine" style="display:none">Sinal: <b id="sinalVal"></b><br></span>
+        Banco: <b>BAI Cabo Verde</b><br>
+        Titular: <b>FOTO EDSON JPG SOC UNP LDA</b><br>
+        IBAN: <b id="ibanTxt">CV64 0008 1501 00048395001 15</b><br>
+        NIB: <b>0008 1501 00048395001 15</b><br>
+        <button type="button" class="btn" style="margin:10px 8px 0 0" onclick="copyIban(this)">Copiar IBAN</button>
+        <a class="btn" style="display:inline-block;margin-top:10px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/2385807498?text=Ol%C3%A1!%20Segue%20o%20comprovativo%20do%20sinal%20da%20minha%20sess%C3%A3o.">Enviar comprovativo</a>
+        <div style="margin-top:10px;opacity:.85">O restante pode ser pago no est&uacute;dio com cart&atilde;o Vinti4.</div>
+      </div>
+      <script>
+      (function(){var S='';if(S){document.getElementById('sinalVal').textContent=S;document.getElementById('sinalLine').style.display='inline';}})();
+      function copyIban(b){var t='CV64 0008 1501 00048395001 15';try{navigator.clipboard.writeText(t);}catch(e){}b.textContent='IBAN copiado';setTimeout(function(){b.textContent='Copiar IBAN';},2500);}
+      </script>
       <button class="btn" onclick="resetForm()">Fazer novo pedido</button>
     </div>
   </div>
