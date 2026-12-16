@@ -268,7 +268,7 @@ document.getElementById('bookForm').addEventListener('submit', function(e){
     return;
   }
 
-  if(!date||!time){alert('Escolhe o dia no calendário e a hora.');return;}
+  if(!date||!document.getElementById('f-time').value){alert('Escolhe o dia no calendário e a hora.');return;}
   let msg = `Olá! Gostaria de marcar uma sessão.\n\n`;
   msg += `*Nome:* ${name}\n`;
   msg += `*WhatsApp:* ${phone}\n`;
