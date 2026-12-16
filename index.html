@@ -3795,6 +3795,7 @@ function publishAvailability(){
     if(typeof agenda!=='undefined' && agenda && agenda.events){
       agenda.events.forEach(e=>{ if(e.date){ counts[e.date]=(counts[e.date]||0)+1; } if(e.date&&e.time&&/^\d{2}:\d{2}/.test(e.time)){counts[e.date+'_'+e.time.slice(0,2)+e.time.slice(3,5)]=1;} });
     }
+    (window.__fejPend||[]).forEach(function(r){if(r.date&&r.time){counts[r.date+'_'+r.time.replace(':','')]=1;counts[r.date]=(counts[r.date]||0)+1;}});
     if(typeof fbRef!=='undefined' && fbRef) fbRef.root.child('publicAvailability').set(counts);
   }catch(e){}
 }
@@ -3897,5 +3898,78 @@ return oc(m)};
 </script>
 
 
+<script id="fej-requests-js">
+(function(){
+var ref=null,pend=[],known=null,modal=null,btn=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fdate(d){return String(d||'').split('-').reverse().join('/')}
+function ui(){
+ if(btn)return;
+ var st=document.createElement('style');st.textContent='#fej-req-btn{position:fixed;top:14px;right:14px;z-index:9998;display:none;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:linear-gradient(135deg,#C38EB4,#86A8CF);color:#10202e;font:600 13px Poppins,sans-serif;cursor:pointer;box-shadow:0 6px 22px rgba(195,142,180,.45)}#fej-req-btn.pulse{animation:fejp 1.4s infinite}@keyframes fejp{50%{transform:scale(1.07)}}#fej-req-modal{position:fixed;inset:0;z-index:9999;background:rgba(5,12,20,.72);display:none;align-items:center;justify-content:center;padding:16px}#fej-req-modal .bx{width:min(560px,100%);max-height:88vh;overflow:auto;background:#16293B;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:20px;color:#EEF2F8;font-family:Poppins,sans-serif}#fej-req-modal h3{margin:0 0 12px;font-size:18px}#fej-req-modal .rq{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);border-radius:14px;padding:14px;margin-bottom:12px;font-size:13px;line-height:1.55}#fej-req-modal .rq b{color:#E1CBD7}#fej-req-modal .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#fej-req-modal button{padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#EEF2F8;font:600 12px Poppins,sans-serif;cursor:pointer}#fej-req-modal .ok{background:#C38EB4;color:#1a0f1c;border-color:#C38EB4}#fej-req-modal .warn{color:#E58CA0}';
+ document.head.appendChild(st);
+ btn=document.createElement('button');btn.id='fej-req-btn';btn.onclick=open;document.body.appendChild(btn);
+ modal=document.createElement('div');modal.id='fej-req-modal';modal.onclick=function(e){if(e.target===modal)modal.style.display='none'};document.body.appendChild(modal);
+}
+function conflict(r){
+ var ev=(typeof agenda!=='undefined'&&agenda&&agenda.events)||[];var m=function(t){var p=String(t||'').split(':');return parseInt(p[0],10)*60+parseInt(p[1]||0,10)};
+ var rm=m(r.time);return ev.some(function(e){return e.date===r.date&&e.time&&Math.abs(m(e.time)-rm)<60});
+}
+function render(){
+ ui();window.__fejPend=pend;
+ btn.style.display=pend.length?'block':'none';btn.textContent='Pedidos de sessão ('+pend.length+')';
+ if(modal.style.display==='flex')list();
+}
+function list(){
+ var h='<h3>Pedidos de sessão pendentes</h3>';
+ if(!pend.length)h+='<p>Nenhum pedido pendente.</p>';
+ pend.forEach(function(r){
+  var c=conflict(r);
+  h+='<div class="rq"><b>'+esc(r.name)+'</b> · '+esc(r.type)+'<br>Dia <b>'+fdate(r.date)+'</b> às <b>'+esc(r.time)+'</b>'+(c?'<br><span class="warn">Atenção: já existe sessão perto desta hora.</span>':'')+'<br>WhatsApp: '+esc(r.phone)+(r.email?'<br>Email: '+esc(r.email):'')+(r.fb?'<br>Facebook: '+esc(r.fb):'')+(r.notes?'<br>Mensagem: '+esc(r.notes):'')+'<div class="row"><button class="ok" data-a="ok" data-k="'+r._k+'">Aprovar e agendar</button><button data-a="no" data-k="'+r._k+'">Recusar</button></div></div>';
+ });
+ h+='<div class="row"><button id="fej-req-close">Fechar</button></div>';
+ modal.innerHTML='<div class="bx">'+h+'</div>';
+ modal.querySelector('#fej-req-close').onclick=function(){modal.style.display='none'};
+ modal.querySelectorAll('button[data-a]').forEach(function(b){b.onclick=function(){act(b.dataset.a,b.dataset.k)}});
+}
+function open(){modal.style.display='flex';list();}
+function wa(r,ok){
+ var digits=String(r.phone||'').replace(/\D/g,'');
+ var msg=ok?'Olá '+r.name+'! O teu pedido de sessão ficou confirmado para '+fdate(r.date)+' às '+r.time+'. Até breve! — Foto Edson JPG':'Olá '+r.name+'! Infelizmente não conseguimos o dia '+fdate(r.date)+' às '+r.time+'. Podemos escolher outro horário? — Foto Edson JPG';
+ if(digits)window.open('https://wa.me/'+digits+'?text='+encodeURIComponent(msg),'_blank');
+}
+function act(a,k){
+ var r=pend.filter(function(x){return x._k===k})[0];if(!r||!ref)return;
+ if(a==='ok'){
+  if(conflict(r)&&!confirm('Já existe sessão perto desta hora. Aprovar mesmo assim?'))return;
+  if(!agenda.events)agenda.events=[];
+  agenda.events.push({id:eventUid++,title:r.name+' — '+r.type,date:r.date,time:r.time,local:'',notes:(r.notes||'')+' [Pedido online]',clientId:null,babyId:null,contact:r.phone||'',contactType:'WhatsApp',facebook:r.fb||'',type:'sessao'});
+  save();ref.child(k).update({status:'approved'});
+  try{toast('Sessão agendada','✓')}catch(e){}
+  if(confirm('Sessão agendada. Avisar a cliente por WhatsApp agora?'))wa(r,true);
+ }else{
+  if(!confirm('Recusar este pedido?'))return;
+  ref.child(k).update({status:'rejected'});
+  if(confirm('Avisar a cliente por WhatsApp?'))wa(r,false);
+ }
+}
+function beep(){try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(c.currentTime+.25)}catch(e){}}
+function attach(){
+ if(ref)return;
+ if(typeof fbRef==='undefined'||!fbRef||typeof agenda==='undefined'||typeof clients==='undefined'||!clients.length){setTimeout(attach,2500);return;}
+ ref=fbRef.root.child('bookingRequests');
+ ref.on('value',function(s){
+  var v=s.val()||{};pend=Object.keys(v).map(function(k){var o=v[k];o._k=k;return o}).filter(function(r){return r.status==='pending'});
+  var keys=pend.map(function(r){return r._k});
+  var fresh=known===null?[]:keys.filter(function(k){return known.indexOf(k)<0});
+  known=keys;render();
+  try{publishAvailability()}catch(e){}
+  if(fresh.length){btn.classList.add('pulse');beep();try{toast('Novo pedido de sessão','!')}catch(e){}
+   try{if('Notification' in window&&Notification.permission==='granted')new Notification('Novo pedido de sessão',{body:pend[pend.length-1].name+' · '+fdate(pend[pend.length-1].date)+' '+pend[pend.length-1].time})}catch(e){}}
+ },function(){ref=null;setTimeout(attach,8000)});
+ try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
+}
+attach();
+})();
+</script>
 </body>
 </html>
