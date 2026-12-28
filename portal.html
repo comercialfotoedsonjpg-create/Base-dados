@@ -125,6 +125,14 @@ body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min
         </select>
       </div>
       <div class="fg">
+        <label>Autoriza o estúdio Foto Edson JPG a publicar algumas fotos da sessão, sempre com a criança vestida, nas nossas redes sociais e no site? As fotos ficam sempre na galeria privada da família.</label>
+        <select class="fsel" id="f-imgauth">
+          <option value="">Escolhe uma opção (se houver criança na sessão)</option>
+          <option value="SIM">SIM, autorizo</option>
+          <option value="NÃO">NÃO autorizo</option>
+        </select>
+      </div>
+      <div class="fg">
         <label>Data preferida (opcional)</label>
         <input class="finput" id="f-date" type="date">
         <div class="hint" style="margin-top:6px;text-align:left;">Escolhe um dia no calendário acima ou define a data aqui.</div>
@@ -290,7 +298,7 @@ document.getElementById('bookForm').addEventListener('submit', function(e){
   if(email) msg += `*Email:* ${email}\n`;
   const fb=document.getElementById('f-fb').value.trim();
   if(fb) msg += `*Facebook:* ${fb}\n`;
-  msg += `*Tipo de sessão:* ${type}\n`;
+  msg += `*Tipo de sessão:* ${type}\n`; {const ia=document.getElementById('f-imgauth').value; msg += `*Autorização de imagem:* ${ia||'Por responder'}\n`;}
   const time=document.getElementById('f-time').value;
   if(date) msg += `*Data preferida:* ${date}\n`;
   if(time) msg += `*Hora preferida:* ${time}\n`;
